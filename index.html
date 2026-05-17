@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sort Quest Arena | Sorting Race</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DAA Race Lab</p>
+        <h1>Sort Quest Arena</h1>
+        <p>
+          Five sorting champions race on the exact same generated numbers. Watch every algorithm move in
+          real time, compare their pace, and see who reaches the sorted finish line first.
+        </p>
+      </div>
+      <aside class="winner-card" id="winnerCard">
+        <span>Race Status</span>
+        <strong id="winnerTitle">Ready at the line</strong>
+        <p id="winnerReason">Generate numbers, then start the all-algorithm race.</p>
+      </aside>
+    </header>
+
+    <main>
+      <section class="race-shell">
+        <aside class="control-panel panel">
+          <p class="eyebrow">Race Controls</p>
+          <h2>Start Line</h2>
+
+          <label for="sizeSlider">Number count: <span id="sizeValue">18</span></label>
+          <input id="sizeSlider" type="range" min="6" max="30" value="18">
+
+          <label for="speedSlider">Animation speed: <span id="speedValue">Normal</span></label>
+          <input id="speedSlider" type="range" min="1" max="5" value="3">
+
+          <label class="toggle-row" for="fastToggle">
+            <input id="fastToggle" type="checkbox">
+            <span>Fast Race Mode</span>
+          </label>
+
+          <div class="button-grid">
+            <button id="generateBtn" type="button">Generate Numbers</button>
+            <button id="startBtn" type="button" class="primary">Start Race</button>
+            <button id="pauseBtn" type="button">Pause</button>
+            <button id="resetBtn" type="button">Reset</button>
+          </div>
+        </aside>
+
+        <section class="panel race-panel">
+          <div class="battle-header">
+            <div>
+              <p class="eyebrow">Live Sorting Race</p>
+              <h2 id="raceTitle">All algorithms sort together</h2>
+              <p id="battleText">Every lane will receive the same starting numbers.</p>
+            </div>
+            <div class="round-pill" id="raceTimer">0.00s</div>
+          </div>
+
+          <div class="enemy-panel inline-enemy">
+            <div>
+              <p class="eyebrow">Shared Starting Set</p>
+              <h2>Same numbers for every lane</h2>
+            </div>
+            <div id="enemyWave" class="enemy-wave"></div>
+          </div>
+
+          <div id="raceTrack" class="race-track" aria-label="Simultaneous sorting race"></div>
+        </section>
+
+        <aside class="leaderboard panel">
+          <p class="eyebrow">Finish Board</p>
+          <h2>Who Sorts Fastest?</h2>
+          <ol id="leaderboardList"></ol>
+        </aside>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <p class="eyebrow">Roster</p>
+          <h2>Algorithm Champions</h2>
+        </div>
+        <div id="championRoster" class="champion-roster"></div>
+      </section>
+
+      <section class="panel battle-log-panel">
+        <div class="section-title">
+          <p class="eyebrow">Commentary</p>
+          <h2>Race Log</h2>
+        </div>
+        <div id="battleLog" class="battle-log" aria-live="polite"></div>
+      </section>
+
+      <section class="code-vault">
+        <div class="section-title">
+          <p class="eyebrow">Code Vault</p>
+          <h2>Study Each Champion's C Code</h2>
+        </div>
+        <div id="codeAccordions" class="code-grid"></div>
+      </section>
+
+      <dialog id="codeDialog" class="code-dialog">
+        <div class="code-dialog-top">
+          <div>
+            <p class="eyebrow">Champion Code</p>
+            <h2 id="codeDialogTitle">Algorithm Code</h2>
+          </div>
+          <button id="closeCodeBtn" type="button" aria-label="Close code dialog">Close</button>
+        </div>
+        <pre><code id="codeDialogBody"></code></pre>
+      </dialog>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

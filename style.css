@@ -1,0 +1,792 @@
+:root {
+  --bg: #030712;
+  --track: #08111f;
+  --panel: rgba(6, 14, 30, 0.9);
+  --panel-2: rgba(10, 24, 48, 0.88);
+  --ink: #f3fbff;
+  --muted: #8fa8c7;
+  --line: rgba(102, 240, 255, 0.2);
+  --gold: #ffd166;
+  --red: #ff3d71;
+  --blue: #24e8ff;
+  --green: #89ff7a;
+  --purple: #bd7cff;
+  --orange: #ff9f1c;
+  --asphalt: #0b1221;
+  --champion: #24e8ff;
+  --shadow: 0 26px 80px rgba(0, 0, 0, 0.58);
+  --font-display: "Rajdhani", "Trebuchet MS", sans-serif;
+  --font-mono: "Share Tech Mono", "Cascadia Code", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  background:
+    radial-gradient(circle at 13% 8%, rgba(36, 232, 255, 0.28), transparent 25rem),
+    radial-gradient(circle at 88% 12%, rgba(255, 61, 113, 0.22), transparent 24rem),
+    radial-gradient(circle at 48% 105%, rgba(255, 209, 102, 0.12), transparent 35rem),
+    linear-gradient(145deg, #02040c, #081426 48%, #030712);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-image:
+    linear-gradient(rgba(36, 232, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 232, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(115deg, transparent 0 48%, rgba(255, 255, 255, 0.04) 49% 51%, transparent 52% 100%);
+  background-size: 42px 42px, 42px 42px, 180px 180px;
+  mask-image: linear-gradient(to bottom, #000, transparent 88%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(36, 232, 255, 0.12), rgba(255,255,255,0.04)),
+    var(--asphalt);
+  cursor: pointer;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--champion);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--champion) 45%, transparent);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+button.primary {
+  color: #160f02;
+  border: 0;
+  background:
+    linear-gradient(135deg, var(--gold), var(--orange)),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.18) 0 6px, transparent 6px 12px);
+  box-shadow: 0 0 24px rgba(255, 209, 102, 0.34);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--champion);
+}
+
+.page-shell {
+  width: min(1760px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 22px 0 44px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.32fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.hero-copy,
+.winner-card,
+.panel,
+.champion-card,
+.code-card,
+.race-lane {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-copy,
+.winner-card,
+.panel {
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(36, 232, 255, 0.08), transparent 38%),
+    var(--panel);
+}
+
+.hero-copy {
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 900px;
+  margin-bottom: 14px;
+  font-size: clamp(3rem, 7.4vw, 6.7rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 18px rgba(36, 232, 255, 0.24),
+    0 0 42px rgba(36, 232, 255, 0.16);
+}
+
+h2 {
+  margin-bottom: 14px;
+}
+
+.hero-copy p:last-child,
+.winner-card p,
+.champion-card p,
+.battle-header p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.winner-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  background:
+    linear-gradient(135deg, rgba(255, 209, 102, 0.12), transparent 38%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--champion) 40%, transparent), transparent 62%),
+    var(--panel);
+}
+
+.winner-card span,
+.round-pill {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.winner-card strong {
+  display: block;
+  margin: 10px 0;
+  color: var(--gold);
+  font-size: 2.25rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+}
+
+.race-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.62fr) minmax(660px, 2.45fr) minmax(270px, 0.78fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.control-panel label {
+  display: block;
+  margin: 18px 0 8px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.toggle-row {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+}
+
+.toggle-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.race-panel {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.04), transparent 12% 88%, rgba(255,255,255,0.04)),
+    radial-gradient(circle at 15% 0%, rgba(36, 232, 255, 0.16), transparent 42%),
+    var(--panel);
+  padding: 16px;
+}
+
+.battle-header {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.round-pill {
+  height: max-content;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--gold);
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0 5px, transparent 5px 10px),
+    rgba(0, 0, 0, 0.36);
+  font-family: var(--font-mono);
+  box-shadow: inset 0 0 20px rgba(36, 232, 255, 0.1);
+}
+
+.inline-enemy {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, rgba(36, 232, 255, 0.08), transparent),
+    rgba(0,0,0,0.2);
+}
+
+.inline-enemy h2 {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.enemy-wave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: flex-end;
+}
+
+.enemy-cell,
+.tile {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.26);
+  font-weight: 900;
+}
+
+.enemy-cell {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: #0a0f20;
+  background:
+    linear-gradient(135deg, var(--gold), #fff0a8);
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.24);
+}
+
+.race-track {
+  display: grid;
+  gap: 9px;
+  position: relative;
+}
+
+.race-track::after {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  bottom: 0;
+  width: 16px;
+  pointer-events: none;
+  content: "";
+  opacity: 0.18;
+  background:
+    conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0) 0 0 / 12px 12px;
+}
+
+.race-lane {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--lane-color) 24%, transparent), transparent 34%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 60px),
+    var(--panel-2);
+  box-shadow:
+    inset 4px 0 0 var(--lane-color),
+    0 16px 42px rgba(0,0,0,0.34);
+}
+
+.race-lane.finished {
+  border-color: var(--lane-color);
+  box-shadow:
+    inset 4px 0 0 var(--lane-color),
+    0 0 36px color-mix(in srgb, var(--lane-color) 46%, transparent);
+}
+
+.lane-top {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.75fr) minmax(0, 2.55fr) minmax(185px, 0.82fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.lane-name {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.avatar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: #080b16;
+  background:
+    linear-gradient(135deg, var(--lane-color), color-mix(in srgb, var(--lane-color) 58%, white));
+  font-weight: 900;
+  font-family: var(--font-mono);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--lane-color) 45%, transparent);
+}
+
+.lane-name h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lane-name small,
+.lane-stats span,
+.progress-label {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.tile-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.tile {
+  width: clamp(30px, 2.45vw, 40px);
+  height: clamp(30px, 2.45vw, 40px);
+  border-radius: 8px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 35%),
+    rgba(8, 17, 31, 0.92);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 0 10px color-mix(in srgb, var(--lane-color) 18%, transparent);
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+  font-family: var(--font-mono);
+}
+
+.tile.compare {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--blue) 42%, transparent), rgba(255,255,255,0.08));
+  border-color: var(--blue);
+  box-shadow: 0 0 18px rgba(36, 232, 255, 0.42);
+  animation: tile-pop 220ms ease;
+}
+
+.tile.swap,
+.tile.write {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--red) 48%, transparent), rgba(255,255,255,0.08));
+  border-color: var(--red);
+  box-shadow: 0 0 18px rgba(255, 61, 113, 0.42);
+  animation: tile-shove 220ms ease;
+}
+
+.tile.pivot,
+.tile.split {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 55%, transparent), rgba(255,255,255,0.08));
+  border-color: var(--gold);
+  color: #0b1020;
+}
+
+.tile.sorted {
+  background: color-mix(in srgb, var(--lane-color) 32%, rgba(255,255,255,0.06));
+  border-color: var(--lane-color);
+  color: var(--ink);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--lane-color) 42%, transparent);
+}
+
+.lane-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.lane-stats span {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)),
+    rgba(0,0,0,0.24);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.lane-stats strong {
+  display: block;
+  color: var(--gold);
+  font-size: 1rem;
+  font-family: var(--font-mono);
+}
+
+.progress-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 0 12px 10px;
+}
+
+.progress {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+}
+
+.progress i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, var(--lane-color), var(--gold)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.26) 0 8px, transparent 8px 16px);
+  transition: width 160ms ease;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--lane-color) 50%, transparent);
+}
+
+.finish-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #0b1020;
+  background: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.race-lane.finished .finish-badge {
+  display: block;
+}
+
+.leaderboard ol {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.leader-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, rgba(36, 232, 255, 0.08), transparent),
+    rgba(0,0,0,0.22);
+  font-family: var(--font-mono);
+}
+
+.leader-row.pending {
+  opacity: 0.6;
+}
+
+.rank {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 8px;
+  color: #080b16;
+  background: var(--gold);
+  font-weight: 900;
+}
+
+.leader-row b,
+.leader-row small {
+  display: block;
+}
+
+.leader-row small {
+  color: var(--muted);
+}
+
+.score-chip {
+  grid-column: 1 / -1;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.code-icon-btn {
+  min-width: 34px;
+  min-height: 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: #07101f;
+  background: linear-gradient(135deg, var(--blue), var(--gold));
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-weight: 900;
+}
+
+.section-title {
+  margin: 28px 0 14px;
+}
+
+.champion-roster {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.champion-card {
+  min-height: 220px;
+  padding: 18px;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--card-color) 20%, transparent), transparent 42%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--card-color) 36%, transparent), transparent 58%),
+    var(--panel-2);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.04),
+    0 18px 52px rgba(0,0,0,0.36);
+}
+
+.champion-card.racing,
+.champion-card.complete {
+  border-color: var(--card-color);
+}
+
+.champion-card.complete {
+  box-shadow: 0 0 28px color-mix(in srgb, var(--card-color) 32%, transparent);
+}
+
+.champion-card p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.champion-card small {
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.battle-log-panel {
+  margin-top: 18px;
+}
+
+.battle-log {
+  display: grid;
+  gap: 8px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.log-line {
+  padding: 10px 12px;
+  border-left: 4px solid var(--champion);
+  border-radius: 8px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.06);
+}
+
+.code-vault {
+  display: none;
+}
+
+.code-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.code-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: rgba(3, 7, 18, 0.82);
+}
+
+summary {
+  padding: 18px 20px;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+pre {
+  max-height: 500px;
+  margin: 0;
+  padding: 20px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  color: #dff8ff;
+  background: rgba(0, 0, 0, 0.42);
+  line-height: 1.55;
+}
+
+.code-dialog {
+  width: min(860px, calc(100% - 28px));
+  max-height: min(760px, calc(100vh - 36px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: rgba(5, 8, 22, 0.96);
+  box-shadow: var(--shadow);
+}
+
+.code-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.code-dialog-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.code-dialog pre {
+  max-height: min(560px, calc(100vh - 190px));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+@keyframes tile-pop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.08); }
+}
+
+@keyframes tile-shove {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(5px) rotate(-4deg) scale(1.08); }
+}
+
+@media (max-width: 1320px) {
+  .race-shell {
+    grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2fr);
+  }
+
+  .leaderboard {
+    grid-column: 1 / -1;
+  }
+
+  .leaderboard ol {
+    grid-template-columns: repeat(5, minmax(150px, 1fr));
+  }
+
+  .champion-roster {
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .race-shell,
+  .lane-top {
+    grid-template-columns: 1fr;
+  }
+
+  .winner-card {
+    margin-top: 16px;
+  }
+
+  .inline-enemy {
+    display: block;
+  }
+
+  .enemy-wave {
+    justify-content: flex-start;
+  }
+
+  .champion-roster,
+  .leaderboard ol {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .page-shell {
+    width: min(100% - 18px, 1760px);
+    padding-top: 16px;
+  }
+
+  .champion-roster,
+  .leaderboard ol,
+  .lane-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-header {
+    display: block;
+  }
+
+  .tile {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+  }
+}
